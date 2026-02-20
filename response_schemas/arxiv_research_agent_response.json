@@ -1,0 +1,42 @@
+{
+  "agent_name": "ArXiv Research Agent",
+  "agent_id": "699806010059d16ea7f1a840",
+  "description": "Processes natural language research queries, searches the ArXiv repository for relevant papers, retrieves paper metadata and abstracts, browses category updates, and presents structured results with summaries to help users discover and evaluate scientific literature",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "message": "string",
+      "papers": [
+        {
+          "title": "string",
+          "authors": "string",
+          "date": "string",
+          "abstract": "string",
+          "arxiv_url": "string",
+          "pdf_url": "string",
+          "categories": "string"
+        }
+      ],
+      "categories_info": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "message": "A summary or introductory message about the results",
+      "papers": [
+        {
+          "title": "sample string",
+          "authors": "sample string",
+          "date": "sample string",
+          "abstract": "sample string",
+          "arxiv_url": "sample string",
+          "pdf_url": "sample string",
+          "categories": "sample string"
+        }
+      ],
+      "categories_info": "Category listing information if the user asked about categories, empty string otherwise"
+    }
+  }
+}

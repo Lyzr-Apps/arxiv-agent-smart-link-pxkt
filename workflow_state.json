@@ -1,0 +1,41 @@
+{
+  "status": "agents_created",
+  "agents": [
+    {
+      "node_id": "arxiv_agent",
+      "agent_id": "699806010059d16ea7f1a840",
+      "name": "ArXiv Research Agent",
+      "agent_type": "text",
+      "model": "gpt-4.1",
+      "provider": "openai"
+    }
+  ],
+  "primary_agent_id": "699806010059d16ea7f1a840",
+  "rag_ids": [],
+  "schedule_ids": [],
+  "response_schemas": [
+    {
+      "agent_id": "699806010059d16ea7f1a840",
+      "agent_name": "ArXiv Research Agent",
+      "schema_file": "response_schemas/arxiv_research_agent_response.json",
+      "accessor": "result",
+      "schema": {
+        "result": {
+          "message": "string",
+          "papers": [
+            {
+              "title": "string",
+              "authors": "string",
+              "date": "string",
+              "abstract": "string",
+              "arxiv_url": "string",
+              "pdf_url": "string",
+              "categories": "string"
+            }
+          ],
+          "categories_info": "string"
+        }
+      }
+    }
+  ]
+}

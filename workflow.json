@@ -1,0 +1,61 @@
+{
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "User Research Query",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "arxiv_agent",
+      "type": "Agent",
+      "label": "ArXiv Research Agent",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Research Results",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_node",
+      "target": "arxiv_agent"
+    },
+    {
+      "source": "arxiv_agent",
+      "target": "output_node"
+    }
+  ],
+  "agents": [
+    {
+      "node_id": "arxiv_agent",
+      "agent_id": "699806010059d16ea7f1a840",
+      "name": "ArXiv Research Agent",
+      "description": "Processes natural language research queries, searches the ArXiv repository for relevant papers, retrieves paper metadata and abstracts, browses category updates, and presents structured results with summaries to help users discover and evaluate scientific literature",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tool_configs": [
+        {
+          "tool_name": "arxiv",
+          "tool_source": "aci",
+          "action_names": [
+            "ARXIV__SEARCH_PAPERS",
+            "ARXIV__GET_PAPER_METADATA",
+            "ARXIV__GET_CATEGORIES",
+            "ARXIV__GET_DAILY_UPDATES"
+          ]
+        }
+      ],
+      "capabilities": {
+        "image_output": false,
+        "voice": false,
+        "file_output": false
+      }
+    }
+  ]
+}
